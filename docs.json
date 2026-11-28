@@ -1,0 +1,10 @@
+{
+  "name": "discount-impact-dotnet",
+  "description": ".NET library and dotnet tool: what a discount costs in gross profit per deal and how many extra deals break even, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

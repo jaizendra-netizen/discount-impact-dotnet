@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>discount-impact-dotnet | OneGTMLab</title>
+<meta name="description" content=".NET library and dotnet tool: what a discount costs in gross profit per deal and how many extra deals break even, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">discount-impact-dotnet</h1>
+<p dir="auto">A small .NET library and command-line tool that shows what a discount really costs. Give it a list price, the discount, your gross margin and the deals you close<br>
+in a period, and it prints the gross profit lost per deal and how many extra deals you must win to break even on<br>
+<a href="https://www.onegtmlab.dev/glossary/monthly-recurring-revenue">monthly recurring revenue</a> profit. Offline, no dependencies.<br>
+Built by <a href="https://www.onegtmlab.dev/glossary/monthly-recurring-revenue">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<h2 dir="auto">Install</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">dotnet tool install -g OneGTMLab.DiscountImpact     <span class="pl-c"><span class="pl-c">#</span> command: discountimpact</span>
+dotnet add package OneGTMLab.DiscountImpact          <span class="pl-c"><span class="pl-c">#</span> use Discount.Compute from code</span></pre></div>
+<h2 dir="auto">Use</h2>
+<p dir="auto">Percentages are plain numbers: 15 means 15%.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">discountimpact --price 12000 --discount 15 --margin 80 --deals 10</pre></div>
+<pre class="notranslate"><code class="notranslate">net price per deal      10200.00 (list 12000.00, discount 15%)
+gross profit per deal   7800.00 (was 9600.00 at list)
+revenue, same deals     102000.00 (was 120000.00)
+break-even deals        12.3 instead of 10 (+23.1% more deals)
+</code></pre>
+<p dir="auto">The cost to serve a deal stays at list price x (1 - margin), so profit per deal = price x (margin - discount). Break-even deals = deals x margin /<br>
+(margin - discount). When the discount is as big as the margin or bigger, the tool says there is no break-even. Bad input exits with code 1, missing<br>
+options with code 2.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">dotnet run --project tests</pre></div>
+<p dir="auto">MIT licence. Background on recurring revenue: <a href="https://www.onegtmlab.dev/glossary/monthly-recurring-revenue">the glossary entry</a>.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/discount-impact-dotnet">github.com/jaizendra-netizen/discount-impact-dotnet</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
